@@ -1,6 +1,6 @@
 # 지하철 좌석 빌런 탐지 (Subway Seat Villain Detection)
 
-MediaPipe 3D 키포인트 → PyTorch 분류기로 지하철 좌석의 민폐 자세·행동 5가지를 인식하고, 같은 행동이 **10초 이상** 이어지면 "빌런"으로 표시합니다.
+MediaPipe 3D 키포인트 → PyTorch 분류기로 지하철 좌석의 민폐 자세·행동 5가지를 인식하고, 같은 행동이 **5초 이상** 이어지면 "빌런"으로 표시합니다.
 인공지능과 머신러닝 Final Project · 20224563 김지환
 
 | 클래스 | 기준 |
@@ -63,7 +63,7 @@ python3 scripts/check_labels.py           # 무릎비·발목 높이 등 라벨 
 python3 scripts/p5_demo.py --name E6_cnn_geo --intro --out results/demo.mp4 my_video1.mp4 my_video2.mp4
 ```
 
-화면: 스켈레톤 + 예측 라벨, 신뢰도, 클래스별 확률, 지속 시간, 10초 진행 막대, "빌런" 표시(같은 비정상 행동 10초 이상), 오답일 때 빨간색.
+화면: 스켈레톤 + 예측 라벨, 신뢰도, 클래스별 확률, 지속 시간, 5초 진행 막대, "빌런" 표시(같은 비정상 행동 5초 이상), 오답일 때 빨간색.
 
 ## 4. 결과 요약
 

@@ -85,7 +85,7 @@ LEFT, RIGHT, BODY = (0, 120, 255), (255, 150, 0), (255, 255, 255)          # BGR
 LEGS = [((23, 25), LEFT), ((25, 27), LEFT), ((27, 31), LEFT), ((24, 26), RIGHT), ((26, 28), RIGHT), ((28, 32), RIGHT),
         ((11, 12), BODY), ((11, 23), BODY), ((12, 24), BODY), ((23, 24), BODY)]
 tiles = []
-with mp.solutions.pose.Pose(model_complexity=2) as pose:
+with mp.solutions.pose.Pose(static_image_mode=True, model_complexity=2) as pose:   # one still frame: full detection, no tracker warm-up
     for c in CLASSES:
         cap = cv2.VideoCapture(str(TRAIN_VIDEO_DIR / c / f"{EX[c]}.mp4"))
         n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); cap.set(cv2.CAP_PROP_POS_FRAMES, n // 2)

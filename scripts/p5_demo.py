@@ -6,7 +6,7 @@
 Shown on every frame (right panel):
   - predicted class + confidence, probability bar for every class
   - how long the current prediction has lasted
-  - "빌런" flag when a non-normal class lasts >= --villain-sec seconds (default 10)
+  - "빌런" flag when a non-normal class lasts >= --villain-sec seconds (default 5)
   - ground truth (taken from the parent folder name when it is a class name);
     the prediction turns red when it is wrong, so wrong moments are visible
 Pass several videos to get one concatenated demo. --intro adds a 3 s class-name caption.
@@ -156,7 +156,7 @@ def main():
     ap.add_argument("videos", nargs="+")
     ap.add_argument("--name", required=True, help="experiment name (checkpoints/<name>.pth)")
     ap.add_argument("--out", default=str(RESULTS_DIR / "demo.mp4"))
-    ap.add_argument("--villain-sec", type=float, default=10.0)
+    ap.add_argument("--villain-sec", type=float, default=5.0)
     ap.add_argument("--max-seconds", type=float, default=0, help="cut each video (0 = full)")
     ap.add_argument("--intro", action="store_true", help="3 s class-name caption at the start")
     args = ap.parse_args()
