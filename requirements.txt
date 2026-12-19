@@ -1,0 +1,7 @@
+# Python 3.9 (tested with macOS system Python 3.9.6)
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+numpy==1.26.4
+matplotlib==3.9.4
+pillow==11.3.0
+torch==2.8.0

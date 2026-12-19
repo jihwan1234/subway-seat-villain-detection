@@ -1,0 +1,9 @@
+name,model,velocity,normalize,input,params,best_epoch,val_acc,val_loss,recall_normal,recall_manspread,recall_leg_extend,recall_leg_shake,recall_cross_legged,note,canonical,geo
+E0_mlp,mlp,False,False,"(N,30,99)",388869,2,0.085,2.5050,0.000,0.091,0.000,0.000,1.000,"baseline: provided MLP, raw world coords",,
+E1_mlp_vel,mlp,True,False,"(N,30,198)",769029,2,0.085,2.7116,0.000,0.091,0.000,0.000,1.000,+velocity: leg_shake is movement,,
+E2_mlp_vel_norm,mlp,True,True,"(N,30,198)",769029,4,0.141,3.9031,0.000,0.273,0.000,0.000,1.000,+shoulder-width normalisation: body size,,
+E3_cnn,cnn,True,True,"(N,30,198)",84549,46,0.268,3.7232,0.000,0.000,1.000,0.000,1.000,1D CNN over time,,
+E4_mlp_canon,mlp,True,True,"(N,30,198)",769029,3,0.296,2.6153,0.000,0.091,0.000,1.000,1.000,"E2 + rotate to body frame: E0-E3 memorised camera angle (train 100%, val <20%)",True,False
+E5_mlp_geo,mlp,True,False,"(N,30,24)",100869,13,0.704,1.3442,0.000,0.727,1.000,1.000,1.000,12 view-invariant leg features (class-rule quantities) + velocity,False,True
+E6_cnn_geo,cnn,True,False,"(N,30,24)",28869,3,0.789,0.6357,0.000,1.000,1.000,1.000,1.000,1D CNN on the 12 leg features,False,True
+E7_gru_geo,gru,True,False,"(N,30,24)",17605,28,0.789,1.1490,0.000,1.000,1.000,1.000,1.000,GRU on the 12 leg features,False,True

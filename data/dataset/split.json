@@ -1,0 +1,90 @@
+{
+  "cross_legged": {
+    "train": [
+      "yt_cross_legged_05.npz",
+      "yt_cross_legged_06.npz",
+      "yt_cross_legged_01.npz",
+      "yt_cross_legged_08.npz",
+      "hf_cross_legged_p03_diag.npz"
+    ],
+    "val": [
+      "yt_cross_legged_07.npz"
+    ],
+    "test": [
+      "diag_cross_legged.npz",
+      "front_cross_legged.npz",
+      "side_cross_legged.npz"
+    ]
+  },
+  "leg_extend": {
+    "train": [
+      "yt_leg_extend_03_side.npz",
+      "yt_leg_extend_06_blur.npz",
+      "hf_leg_extend_p06_diag.npz",
+      "yt_leg_extend_01_facepatch.npz",
+      "yt_leg_extend_04.npz"
+    ],
+    "val": [
+      "hf_leg_extend_p05_diag.npz"
+    ],
+    "test": [
+      "diag_leg_extend.npz",
+      "front_leg_extend.npz",
+      "side_leg_extend.npz"
+    ]
+  },
+  "leg_shake": {
+    "train": [
+      "yt_leg_shake_01.npz",
+      "yt_leg_shake_02.npz",
+      "hf_leg_shake_p07.npz",
+      "yt_leg_shake_07.npz",
+      "yt_leg_shake_09.npz"
+    ],
+    "val": [
+      "hf_leg_shake_p01.npz"
+    ],
+    "test": [
+      "diag_leg_shake.npz",
+      "front_leg_shake.npz",
+      "side_leg_shake.npz"
+    ]
+  },
+  "manspread": {
+    "train": [
+      "yt_manspread_02_facepatch.npz",
+      "yt_manspread_05.npz",
+      "hf_manspread_p02.npz",
+      "hf_manspread_p02b.npz",
+      "yt_manspread_07_blur.npz",
+      "yt_manspread_04.npz",
+      "gem_manspread_p01.npz"
+    ],
+    "val": [
+      "yt_manspread_06_blur.npz",
+      "yt_manspread_08_blur.npz"
+    ],
+    "test": [
+      "diag_manspread.npz",
+      "front_manspread.npz",
+      "side_manspread.npz"
+    ]
+  },
+  "normal": {
+    "train": [
+      "yt_normal_02.npz",
+      "yt_normal_03_blur.npz",
+      "yt_normal_01a_facepatch.npz",
+      "yt_normal_01b_facepatch.npz",
+      "hf_normal_p02_side.npz"
+    ],
+    "val": [
+      "hf_normal_p01.npz"
+    ],
+    "test": [
+      "diag_normal.npz",
+      "front_normal.npz",
+      "side_normal.npz"
+    ]
+  }
+}

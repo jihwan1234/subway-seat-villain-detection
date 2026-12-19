@@ -1,0 +1,16 @@
+video,true,pred,confidence,windows,window_acc
+diag_cross_legged.npz,cross_legged,cross_legged,0.433,41,0.902
+front_cross_legged.npz,cross_legged,cross_legged,0.869,20,1.000
+side_cross_legged.npz,cross_legged,normal,0.781,18,0.000
+diag_leg_extend.npz,leg_extend,manspread,0.432,26,0.000
+front_leg_extend.npz,leg_extend,leg_shake,0.440,24,0.000
+side_leg_extend.npz,leg_extend,normal,0.827,21,0.000
+diag_leg_shake.npz,leg_shake,normal,0.511,15,0.000
+front_leg_shake.npz,leg_shake,leg_shake,0.522,16,1.000
+side_leg_shake.npz,leg_shake,normal,0.827,16,0.000
+diag_manspread.npz,manspread,manspread,0.516,16,1.000
+front_manspread.npz,manspread,manspread,0.576,23,1.000
+side_manspread.npz,manspread,normal,0.783,14,0.000
+diag_normal.npz,normal,normal,0.503,8,1.000
+front_normal.npz,normal,leg_shake,0.418,9,0.000
+side_normal.npz,normal,normal,0.839,11,1.000

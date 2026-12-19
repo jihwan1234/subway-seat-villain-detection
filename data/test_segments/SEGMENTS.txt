@@ -1,0 +1,17 @@
+front_full_IMG_3846.MOV (self-filmed test, front view, 64.4 s, iPhone, rotation 270 in metadata)
+Order filmed: normal -> manspread(10 s) -> leg_shake -> leg_extend -> cross_legged (no hand-raise cue; boundaries chosen
+from per-0.5 s leg features: knee gap, knee angle, ankle height, high-pass shake):
+  normal        5.0-10.0 s   knee gap 0.80, shake 0.2
+  manspread    11.0-23.0 s   knee gap 1.9-2.0
+  leg_shake    24.0-32.5 s   shake 1.0-1.9 (still parts 0.1-0.3), knee gap 1.05
+  leg_extend   33.5-46.0 s   knee angle 145-153, but ankle reach only 0.8-0.98 (front view hides depth)
+  cross_legged 50.5-61.0 s   ankle height -0.2..-0.5, knee angle 40-57
+Transitions (0-5, 10-11, 23-24, 32.5-33.5, 46-50.5, 61-64.4) are not used.
+
+diag_full_IMG_3847.MOV (45 deg, 82.6 s; hand-raise cues at ~12 s and ~24 s)
+  normal 6.5-11.0 | manspread 13.5-22.0 (knee gap 1.4-1.5) | leg_shake 25.0-33.0 (shake 1.1-2.6)
+  leg_extend 35.0-48.5 (knee 150-165, reach 1.0-1.6) | cross_legged 55.0-76.0 (ankle h -0.2..-0.4)
+side_full_IMG_3848.MOV (side, 64.5 s; hand-raise cues at ~10, ~32, ~46 s)
+  normal 3.0-9.0 | manspread 11.5-19.0 (knee gap only ~1.05: width is depth from the side)
+  leg_shake 22.0-30.5 (shake 2.2-3.8) | leg_extend 33.5-44.5 (knee 155-168, reach 1.6-1.8)
+  cross_legged 52.0-61.5 (near ankle h -0.3, far ankle -1.1: far leg partly hidden)

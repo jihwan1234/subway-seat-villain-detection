@@ -1,0 +1,9 @@
+name,model,velocity,normalize,test_window_acc,test_video_acc,recall_normal,recall_manspread,recall_leg_extend,recall_leg_shake,recall_cross_legged,most_confused
+E0_mlp,mlp,False,False,0.471,7/15,0.679,0.736,0.000,0.340,0.722,leg_extend->normal (33)
+E1_mlp_vel,mlp,True,False,0.399,5/15,0.393,0.736,0.000,0.000,0.772,leg_extend->manspread (50)
+E2_mlp_vel_norm,mlp,True,True,0.486,6/15,0.393,0.736,0.338,0.000,0.772,leg_shake->manspread (31)
+E3_cnn,cnn,True,True,0.442,6/15,0.679,0.736,0.000,0.064,0.785,leg_extend->normal (48)
+E4_mlp_canon,mlp,True,True,0.558,7/15,0.679,0.509,0.451,0.340,0.772,leg_shake->normal (31)
+E5_mlp_geo,mlp,True,False,0.568,8/15,0.893,0.434,0.408,0.851,0.519,leg_extend->normal (42)
+E6_cnn_geo,cnn,True,False,0.806,12/15,1.000,0.736,0.662,0.660,1.000,leg_extend->normal (24)
+E7_gru_geo,gru,True,False,0.597,10/15,0.821,0.434,0.507,0.830,0.570,leg_extend->normal (35)
