@@ -76,10 +76,14 @@ p = RESULTS_DIR / "label_check.png"
 if p.exists():
     cv2.imwrite(str(OUT / "fig_label_check.png"), cv2.imread(str(p)))
 
-# 6. one skeleton example per class, AI-generated clips only
+# 6. one skeleton example per class, AI-generated clips only.
+#    Cropped to the person; left leg orange, right leg blue, joints as dots, so crossed legs (X shape) stay readable.
 import mediapipe as mp
 EX = {"normal": "hf_normal_p01", "manspread": "hf_manspread_p02", "leg_extend": "hf_leg_extend_p05_diag",
       "leg_shake": "hf_leg_shake_p07", "cross_legged": "hf_cross_legged_p03_diag"}
+LEFT, RIGHT, BODY = (0, 120, 255), (255, 150, 0), (255, 255, 255)          # BGR: orange, blue, white
+LEGS = [((23, 25), LEFT), ((25, 27), LEFT), ((27, 31), LEFT), ((24, 26), RIGHT), ((26, 28), RIGHT), ((28, 32), RIGHT),
+        ((11, 12), BODY), ((11, 23), BODY), ((12, 24), BODY), ((23, 24), BODY)]
 tiles = []
 with mp.solutions.pose.Pose(model_complexity=2) as pose:
     for c in CLASSES:
@@ -89,18 +93,26 @@ with mp.solutions.pose.Pose(model_complexity=2) as pose:
         if not ok:
             continue
         r = pose.process(cv2.cvtColor(f, cv2.COLOR_BGR2RGB))
+        H, W = f.shape[:2]
         if r.pose_landmarks:
-            L = r.pose_landmarks.landmark; H, W = f.shape[:2]; t = max(2, W // 200)
-            for i, j in mp.solutions.pose.POSE_CONNECTIONS:
-                if i < 11 or j < 11:
-                    continue
-                cv2.line(f, (int(L[i].x * W), int(L[i].y * H)), (int(L[j].x * W), int(L[j].y * H)),
-                         (0, 220, 255) if min(i, j) >= 23 else (255, 255, 255), t)
-        f = cv2.resize(f, (int(360 * f.shape[1] / f.shape[0]), 360))
+            L = r.pose_landmarks.landmark; t = max(3, W // 160)
+            P = {i: (int(L[i].x * W), int(L[i].y * H)) for i in range(33)}
+            for (i, j), col in LEGS:
+                cv2.line(f, P[i], P[j], (0, 0, 0), t + 3); cv2.line(f, P[i], P[j], col, t)
+            for i in (11, 12, 23, 24, 25, 26, 27, 28):
+                cv2.circle(f, P[i], t + 3, (0, 0, 0), -1); cv2.circle(f, P[i], t + 1, (255, 255, 255), -1)
+            xs = [P[i][0] for i in (0, 11, 12, 23, 24, 25, 26, 27, 28, 31, 32)]
+            ys = [P[i][1] for i in (0, 11, 12, 23, 24, 25, 26, 27, 28, 31, 32)]
+            cx, cy = (min(xs) + max(xs)) // 2, (min(ys) + max(ys)) // 2
+            half = int(max(max(xs) - min(xs), (max(ys) - min(ys)) * 0.8) * 0.65)
+            y0, y1 = max(0, cy - int(half * 1.25)), min(H, cy + int(half * 1.25))
+            x0, x1 = max(0, cx - half), min(W, cx + half)
+            f = f[y0:y1, x0:x1]
+        f = cv2.resize(f, (int(400 * f.shape[1] / f.shape[0]), 400))
         tiles.append((display_name(c), cv2.cvtColor(f, cv2.COLOR_BGR2RGB)))
-fig, axes = plt.subplots(1, len(tiles), figsize=(3.2 * len(tiles), 3.4))
+fig, axes = plt.subplots(1, len(tiles), figsize=(3.0 * len(tiles), 3.5))
 for ax, (t, im) in zip(axes, tiles):
-    ax.imshow(im); ax.set_title(t); ax.axis("off")
-fig.suptitle("클래스별 예시 (AI 생성 영상, 노란선 = 다리 관절)")
+    ax.imshow(im); ax.set_title(t, fontsize=13); ax.axis("off")
+fig.suptitle("클래스별 예시 (AI 생성 학습 영상 · 주황 = 왼다리, 파랑 = 오른다리)", fontsize=12)
 fig.tight_layout(); fig.savefig(OUT / "fig_classes.png", dpi=150); plt.close(fig)
 print("->", OUT)
